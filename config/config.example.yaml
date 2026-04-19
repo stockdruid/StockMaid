@@ -1,0 +1,83 @@
+app:
+  name: Maid
+  host: 127.0.0.1
+  ws_port: 8765
+stt:
+  mode: vad
+  model: medium
+  device: cuda
+  compute_type: float16
+  language: ko
+  sample_rate: 16000
+  hotkey: f9
+  vad:
+    threshold: 0.015
+    aggressiveness: 2
+    silence_ms: 700
+    min_speech_ms: 500
+    max_speech_ms: 15000
+activity:
+  enabled: true
+  poll_sec: 10
+  cooldown_sec: 180
+media:
+  enabled: true
+  poll_sec: 8
+  cooldown_sec: 120
+screen:
+  enabled: false
+  interval_sec: 30
+  cooldown_sec: 60
+  monitor: 1
+camera:
+  enabled: false
+  interval_sec: 60
+  cooldown_sec: 180
+  device: 0
+  target_activity: ""
+llm:
+  provider: gemini
+  base_url: http://127.0.0.1:11434
+  model: gemma3:12b
+  temperature: 0.5
+  max_tokens: 512
+gemini:
+  model: gemini-2.5-flash
+claude:
+  model: claude-sonnet-4-20250514
+
+motion:
+  provider: gemini  # ollama | gemini | claude
+  base_url: http://127.0.0.1:11434
+  model: gemma3:12b
+  gemini_model: gemini-2.5-flash
+tts:
+  provider: gpt_sovits
+  base_url: http://127.0.0.1:9880
+  # Path to a reference WAV for voice cloning. Replace with your own sample.
+  ref_audio_path: path/to/your/reference.wav
+  prompt_text: reference audio transcript
+  prompt_lang: ko
+  text_lang: ko
+  top_k: 15
+  top_p: 0.9
+  temperature: 0.6
+  speed_factor: 1.05
+  text_split_method: cut0
+  batch_size: 1
+  media_type: wav
+persona:
+  file: backend/persona/default.yaml
+tools:
+  music:
+    # Folder scanned for music playback tool. Point at your own library.
+    folder: path/to/your/music
+    extensions:
+    - .mp3
+    - .flac
+    - .wav
+    - .m4a
+live2d:
+  # Drop your own Live2D model here. The ANIYA model is NOT included (licensed).
+  model_path: frontend/assets/live2d/YOUR_MODEL/YOUR_MODEL.model3.json
+  scale: 0.25

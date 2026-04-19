@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Maid</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; user-select: none; }
+      #stage, #stage3d { position: absolute; inset: 0; }
+      #bubble {
+        position: absolute; left: 12px; right: 12px; top: 12px;
+        padding: 10px 14px; border-radius: 12px;
+        background: rgba(20, 20, 30, 0.75); color: #fff;
+        font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px;
+        text-align: center;
+        backdrop-filter: blur(8px); display: none;
+        z-index: 10;
+      }
+
+      /* Chat toggle button */
+      #chatToggle {
+        position: absolute; bottom: 12px; right: 12px;
+        width: 36px; height: 36px;
+        border: none; border-radius: 50%;
+        background: rgba(20, 20, 30, 0.65);
+        color: #fff; font-size: 16px;
+        cursor: pointer; z-index: 20;
+        backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0.5;
+        transition: opacity 0.15s, background 0.15s;
+      }
+      #chatToggle:hover { opacity: 1; background: rgba(20, 20, 30, 0.85); }
+
+      /* Chat input bar */
+      #chatBar {
+        position: absolute; bottom: 12px; left: 12px; right: 56px;
+        display: none; /* toggled by JS */
+        gap: 6px; z-index: 20;
+      }
+      #chatBar.open { display: flex; }
+      #chatInput {
+        flex: 1;
+        padding: 8px 12px;
+        border: none; border-radius: 18px;
+        background: rgba(20, 20, 30, 0.75);
+        color: #fff; font-size: 13px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        backdrop-filter: blur(8px);
+        outline: none;
+      }
+      #chatInput::placeholder { color: rgba(255,255,255,0.45); }
+      #chatSend {
+        width: 34px; height: 34px;
+        border: none; border-radius: 50%;
+        background: rgba(238, 105, 131, 0.85);
+        color: #fff; font-size: 14px;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background 0.12s;
+      }
+      #chatSend:hover { background: rgba(238, 105, 131, 1); }
+
+      /* Pomodoro timer */
+      #pomoTimer {
+        position: absolute; bottom: 56px; left: 12px; right: 12px;
+        padding: 6px 12px; border-radius: 12px;
+        background: rgba(20, 20, 30, 0.75);
+        color: #fff; font-size: 12px;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        text-align: center;
+        backdrop-filter: blur(8px);
+        display: none;
+        z-index: 15;
+      }
+      #pomoTimer.work { border-left: 3px solid rgba(238, 105, 131, 0.9); }
+      #pomoTimer.break { border-left: 3px solid rgba(105, 200, 131, 0.9); }
+      #pomoTimer.done { border-left: 3px solid rgba(238, 200, 105, 0.9); }
+    </style>
+    <!-- Live2D deps -->
+    <script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <canvas id="stage3d" style="display:none;"></canvas>
+    <div id="bubble"></div>
+
+    <!-- Pomodoro timer overlay -->
+    <div id="pomoTimer"></div>
+
+    <!-- Chat toggle button + input bar -->
+    <button id="chatToggle" title="텍스트 대화">💬</button>
+    <div id="chatBar">
+      <input id="chatInput" type="text" placeholder="메시지 입력..." />
+      <button id="chatSend">➤</button>
+    </div>
+
+    <!-- VRM renderer (esbuild bundle — sets window.VRM + dispatches vrm-ready) -->
+    <script src="./vrm-renderer.js"></script>
+    <!-- Main app -->
+    <script src="./app.js"></script>
+  </body>
+</html>

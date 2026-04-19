@@ -1,0 +1,30 @@
+# secrets
+.env
+
+# python / node deps
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# build artifacts
+dist/
+dist-app/
+build/
+*.log
+logs/
+
+# test fixtures & scratch
+test.mp3
+test.wav
+req.json
+
+# local config (ship config.example.yaml)
+config/config.yaml
+
+# licensed / private assets — NOT included in source upload
+frontend/assets/live2d/ANIYA/
+frontend/assets/vrm/
+frontend/assets/icon.ico
+!frontend/assets/live2d/.gitkeep

@@ -1,0 +1,319 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Maid Settings</title>
+    <style>
+      :root {
+        --cream: #FCF5EE;
+        --blush: #FFC4C4;
+        --rose:  #EE6983;
+        --wine:  #850E35;
+        --ink:   #3a1520;
+        --muted: #8a5a66;
+      }
+      html, body {
+        margin: 0; padding: 0; background: transparent;
+        width: 100%; height: 100%;
+        user-select: none;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Pretendard", "Segoe UI", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        overflow-y: auto; overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: var(--blush) transparent;
+      }
+      body::-webkit-scrollbar { width: 6px; }
+      body::-webkit-scrollbar-thumb {
+        background: var(--blush);
+        border-radius: 3px;
+      }
+      #panel {
+        margin: 6px;
+        padding: 14px 14px 12px;
+        border-radius: 14px;
+        background: var(--cream);
+        color: var(--ink);
+        font-size: 11px;
+        box-shadow:
+          0 1px 0 rgba(255,255,255,0.9) inset,
+          0 6px 22px rgba(133, 14, 53, 0.18),
+          0 0 0 1px rgba(133, 14, 53, 0.08);
+      }
+      #title {
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: -0.01em;
+        color: var(--wine);
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(133, 14, 53, 0.1);
+      }
+      .section {
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed rgba(133, 14, 53, 0.15);
+      }
+      .section:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+      .section-label {
+        font-weight: 600;
+        font-size: 10px;
+        color: var(--wine);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 6px;
+      }
+      label {
+        display: block;
+        margin: 6px 0 3px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 500;
+      }
+      label .val { color: var(--wine); font-weight: 600; }
+
+      /* Range slider */
+      input[type="range"] {
+        width: 100%;
+        height: 16px;
+        -webkit-appearance: none;
+        background: transparent;
+      }
+      input[type="range"]::-webkit-slider-runnable-track {
+        height: 4px;
+        background: var(--blush);
+        border-radius: 2px;
+      }
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 14px; height: 14px;
+        border-radius: 50%;
+        background: var(--rose);
+        border: 2px solid var(--cream);
+        box-shadow: 0 1px 3px rgba(133, 14, 53, 0.35);
+        margin-top: -5px;
+        cursor: pointer;
+      }
+
+      /* Text / number inputs */
+      input[type="text"], input[type="number"], select {
+        width: 100%;
+        padding: 5px 8px;
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid rgba(133, 14, 53, 0.18);
+        border-radius: 7px;
+        font-size: 11px;
+        font-family: inherit;
+        box-sizing: border-box;
+        outline: none;
+        transition: border-color 0.12s, box-shadow 0.12s;
+      }
+      input[type="text"]:focus,
+      input[type="number"]:focus,
+      select:focus {
+        border-color: var(--rose);
+        box-shadow: 0 0 0 3px rgba(238, 105, 131, 0.15);
+      }
+      input::placeholder { color: rgba(138, 90, 102, 0.55); }
+
+      /* Checkbox */
+      input[type="checkbox"] {
+        accent-color: var(--rose);
+        width: 13px; height: 13px;
+        cursor: pointer;
+      }
+      .check-row {
+        display: flex; align-items: center; gap: 7px;
+        margin-top: 8px;
+        color: var(--ink);
+        font-size: 11px;
+      }
+
+      /* Buttons */
+      button {
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 7px;
+        color: #fff;
+        background: var(--rose);
+        font-size: 11px;
+        font-family: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.12s, transform 0.06s, box-shadow 0.12s;
+        box-shadow: 0 1px 2px rgba(133, 14, 53, 0.2);
+      }
+      button:hover { background: var(--wine); }
+      button:active { transform: translateY(1px); }
+      button.ghost {
+        background: transparent;
+        color: var(--wine);
+        border: 1px solid rgba(133, 14, 53, 0.25);
+        box-shadow: none;
+      }
+      button.ghost:hover {
+        background: var(--blush);
+        color: var(--wine);
+      }
+      button.soft {
+        background: var(--blush);
+        color: var(--wine);
+        box-shadow: none;
+      }
+      button.soft:hover { background: var(--rose); color: #fff; }
+      button.danger { background: var(--wine); }
+      button.danger:hover { background: #5a0820; }
+
+      .row { display: flex; gap: 6px; }
+      .row > * { flex: 1; }
+      #quitBtn { width: 100%; margin-top: 8px; }
+      #logBtn  { width: 100%; margin-top: 6px; }
+      #llmSaveBtn { width: 100%; margin-top: 6px; }
+
+      #pomoStatus {
+        margin-top: 8px;
+        padding: 6px 8px;
+        font-size: 11px;
+        text-align: center;
+        color: var(--wine);
+        background: var(--blush);
+        border-radius: 7px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="panel">
+      <div id="title">⚙ 설정</div>
+
+      <div class="section">
+        <div class="section-label">모델</div>
+        <label>렌더링 모드</label>
+        <select id="modelMode">
+          <option value="live2d">Live2D</option>
+          <option value="vrm">3D (VRM)</option>
+        </select>
+      </div>
+
+      <div class="section">
+        <div class="section-label">외형</div>
+        <label>볼륨 <span class="val" id="volVal">25</span>%</label>
+        <input id="volSlider" type="range" min="0" max="100" value="25" />
+
+        <label>캐릭터 크기 <span class="val" id="sizeVal">100</span>%</label>
+        <input id="sizeSlider" type="range" min="30" max="300" value="100" />
+
+        <label class="check-row">
+          <input id="subToggle" type="checkbox" checked />
+          자막 표시
+        </label>
+      </div>
+
+      <div class="section">
+        <div class="section-label">대화</div>
+        <label>비서 이름</label>
+        <input id="nameInput" type="text" />
+
+        <label>호칭</label>
+        <input id="titleInput" type="text" />
+      </div>
+
+      <div class="section">
+        <div class="section-label">LLM</div>
+        <label>제공자</label>
+        <select id="llmProvider">
+          <option value="ollama">로컬 (Ollama)</option>
+          <option value="gemini">Gemini API</option>
+          <option value="claude">Claude API</option>
+        </select>
+
+        <div id="geminiGroup">
+          <label>Gemini API Key</label>
+          <input id="geminiKey" type="text" placeholder="AIza..." />
+        </div>
+
+        <div id="claudeGroup" style="display:none;">
+          <label>Claude API Key</label>
+          <input id="claudeKey" type="text" placeholder="sk-ant-..." />
+        </div>
+
+        <button id="llmSaveBtn" class="soft">LLM 설정 저장</button>
+      </div>
+
+      <div class="section">
+        <div class="section-label">화면 인식</div>
+        <label class="check-row">
+          <input id="screenToggle" type="checkbox" />
+          화면 보기 켜기
+        </label>
+        <label>모니터 선택</label>
+        <select id="screenMonitor"></select>
+        <button id="screenSaveBtn" class="soft" style="width:100%;margin-top:6px;">화면 설정 저장</button>
+      </div>
+
+      <div class="section">
+        <div class="section-label">📷 카메라 (활동 감시)</div>
+        <label class="check-row">
+          <input id="cameraToggle" type="checkbox" />
+          웹캠 감시 켜기
+        </label>
+        <label>카메라 선택</label>
+        <select id="cameraDevice"></select>
+        <label>감시 대상 활동 (비워두면 일반 반응)</label>
+        <input id="cameraActivity" type="text" placeholder="예: 공부, 운동, 독서" />
+        <div class="hint" style="font-size:11px;opacity:0.7;margin-top:4px;">
+          활동을 입력하면 딴짓할 때 잔소리함. 60초 간격, 3분 쿨다운.
+        </div>
+        <button id="cameraSaveBtn" class="soft" style="width:100%;margin-top:6px;">카메라 설정 저장</button>
+      </div>
+
+      <div class="section">
+        <div class="section-label">🍅 뽀모도로</div>
+        <div class="row">
+          <div>
+            <label>작업(분)</label>
+            <input id="pomoWork" type="number" min="1" max="120" value="25" />
+          </div>
+          <div>
+            <label>쉬기(분)</label>
+            <input id="pomoBreak" type="number" min="1" max="60" value="5" />
+          </div>
+        </div>
+        <label>세션 수</label>
+        <select id="pomoSessions">
+          <option value="3">3 세션</option>
+          <option value="4" selected>4 세션</option>
+          <option value="10">10 세션</option>
+          <option value="inf">무제한</option>
+        </select>
+        <div id="pomoStatus">대기 중</div>
+        <div class="row" style="margin-top:6px;">
+          <button id="pomoStartBtn">시작</button>
+          <button id="pomoStopBtn" class="ghost">정지</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">오디오 장치</div>
+        <label>입력 (마이크)</label>
+        <select id="audioInput"></select>
+        <label>출력 (스피커)</label>
+        <select id="audioOutput"></select>
+        <button id="audioSaveBtn" class="soft" style="width:100%;margin-top:6px;">오디오 설정 저장</button>
+      </div>
+
+      <div class="section">
+        <div class="row">
+          <button id="saveBtn">저장</button>
+          <button id="closeBtn" class="ghost">닫기</button>
+        </div>
+        <button id="logBtn" class="soft">백엔드 로그 보기</button>
+        <button id="quitBtn" class="danger">프로그램 종료</button>
+      </div>
+    </div>
+    <script src="./settings.js"></script>
+  </body>
+</html>

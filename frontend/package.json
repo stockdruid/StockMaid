@@ -1,0 +1,54 @@
+{
+  "name": "maid-frontend",
+  "version": "0.1.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.5.1",
+    "pixi-live2d-display": "0.4.0",
+    "pixi.js": "6.5.10",
+    "three": "^0.183.2"
+  },
+  "build": {
+    "appId": "com.clef.maid",
+    "productName": "Maid",
+    "directories": {
+      "output": "../dist-app"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/live2d/ANIYA/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist/maid_backend",
+        "to": "maid_backend",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "assets/vrm",
+        "to": "vrm",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "sign": false
+    }
+  }
+}
